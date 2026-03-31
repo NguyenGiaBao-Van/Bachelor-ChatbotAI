@@ -1,0 +1,27 @@
+.login-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2vh;
+}
+.login-form {
+  width: 30vw;
+}
+.login-form img {
+  max-width: 8vw;
+  display: flex;
+  align-items: center;
+}
+.login-form title {
+  color: #262c5e;
+}
+.msg {
+  color: red;
+  display: flex;
+  justify-content: center;
+  margin: 0;
+}
+.login-form button {
+  background-color: #262c5e;
+  margin-top: 2vh;
+}
