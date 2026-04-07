@@ -2,18 +2,21 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 2vh;
+  width: 100vw;
+  height: 100vh;
+  background: #f0f5ff;
 }
 .login-form {
-  width: 30vw;
+  background-color: #f5f6fa;
+  box-shadow: 0px 8px 32px 0 rgba(18, 3, 56, 0.6);
+  padding: 8px 200px 32px 200px;
+  border-radius: 10px;
 }
 .login-form img {
   max-width: 8vw;
   display: flex;
   align-items: center;
-}
-.login-form title {
-  color: #262c5e;
+  padding-top: 1vw;
 }
 .msg {
   color: red;
@@ -22,6 +25,9 @@
   margin: 0;
 }
 .login-form button {
-  background-color: #262c5e;
+  background-color: #353b48;
   margin-top: 2vh;
+}
+.login-form button:hover {
+  background-color: #7f8fa6 !important;
 }

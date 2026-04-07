@@ -1,4 +1,3 @@
-import React from 'react'
 import logo from "../assets/img/chatbot_icon.jpg"
 import { Link } from "react-router-dom"
 import "./Navbar.css"
