@@ -2,33 +2,31 @@ import logo from "../../assets/img/chatbot_icon.jpg"
 import { useState } from "react";
 import { Form, Input, Typography, Button } from "antd"
 import "./LoginForm.css";
-import type { LoginRequest } from "../type/types";
-import { loginApi } from "../../services/authApi";
+import type { LoginRequest } from "../helpers/types";
+import { useLogin } from "../hooks/useLogin";
 
 const { Title } = Typography;
 
 const LoginForm = () => {
-    const [loginError, setLoginError] = useState(false);
+    const [showError, setShowError] = useState(false);
 
     const [form] = Form.useForm<LoginRequest>();
 
+    const { login, isLoading, errorMessage}  = useLogin();
+
     const onFinish = async (values: LoginRequest) => {
+      console.log("ofnFinish ", values);
       try {
-        setLoginError(false);
-        const result = await loginApi(values);
-
-        localStorage.setItem("username", result.username);
-        localStorage.setItem("role", result.role);
-        localStorage.setItem("token", result.token);
-
-        console.log("Login success:", result);
+        await login(values);
+        setShowError(false);
+        console.log("haha " + values)
       }
-      catch (error) {
-        setLoginError(true);
-        console.error(error);
+      catch {
+        //catch in hook useLogin
+        setShowError(true);
+       
       }
     }
-
 
   return (
     <div className="login-box">
@@ -50,7 +48,7 @@ const LoginForm = () => {
             rules={[{ required: true, message: "Please input your username!" }]}
         >
             <Input 
-                onChange={() => setLoginError(false)}
+                onChange={() => setShowError(false)}
                 placeholder="Username..."   
             />       
         </Form.Item>
@@ -60,16 +58,16 @@ const LoginForm = () => {
             rules={[{ required: true, message: "Please input your password!" }]}
         >
             <Input.Password 
-               onChange={() => setLoginError(false)}
+               onChange={() => setShowError(false)}
                placeholder="Password..."
             /> 
         </Form.Item>
         <div>
-          {loginError ? (
-            <p className="msg">Incorrect username or password!</p>
+          {showError ? (
+            <p className="msg">{errorMessage}</p>
           ) : null}
         </div>
-        <Button type="primary" htmlType="submit" block >
+        <Button type="primary" htmlType="submit" block loading={isLoading}>
           Sign in
         </Button>
       </Form>

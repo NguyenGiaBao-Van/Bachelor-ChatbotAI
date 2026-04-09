@@ -1,4 +1,5 @@
 import axios from "axios";
+import { LOGIN_URL } from "../components/helpers/endpoints";
 
 //create default URL
 const axiosClient = axios.create({
@@ -17,5 +18,29 @@ axiosClient.interceptors.request.use((config) => {
   }
   return config;
 });
+
+//configuration deletes localStorage when the token expires
+axiosClient.interceptors.response.use(
+  (response) => response, 
+  (error) => {
+    
+    const requestURL = error.config?.url;
+
+    if (error.response?.status === 401) // token expires or invalid
+    {
+      if (requestURL === LOGIN_URL) {
+        return Promise.reject(error);
+      }
+
+      localStorage.removeItem("token");
+      localStorage.removeItem("username");
+      localStorage.removeItem("role");
+
+      //redirect to login
+      window.location.href = "/";
+    }
+    return Promise.reject(error);
+  }
+);
 
 export default axiosClient;

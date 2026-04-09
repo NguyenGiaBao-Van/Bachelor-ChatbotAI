@@ -1,8 +1,6 @@
-import type { LoginRequest, LoginResponse } from "../components/type/types";
+import { LOGIN_URL } from "../components/helpers/endpoints";
+import type { LoginRequest, LoginResponse } from "../components/helpers/types";
 import axiosClient from "./axiosClient";
-
-//Endpoint
-const LOGIN_URL = "/api/auth/login"
 
 export async function loginApi(values: LoginRequest): Promise<LoginResponse> {
   const res = await axiosClient.post<LoginResponse>(

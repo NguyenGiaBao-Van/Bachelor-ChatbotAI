@@ -4,9 +4,11 @@ import com.Bachelor.ChatbotAI.ai_chatbot_system.config.loginDto.LoginRequest;
 import com.Bachelor.ChatbotAI.ai_chatbot_system.domain.entity.User;
 import com.Bachelor.ChatbotAI.ai_chatbot_system.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class AuthService {
@@ -26,6 +28,9 @@ public class AuthService {
         if (!matches) {
             throw new RuntimeException("Invalid username or password."); // security reasons
         }
+
+        log.info("Login successful as '{}'.", user.getUsername());
+
         return user;
     }
 }
