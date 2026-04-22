@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Form, Input, Typography, Button } from "antd"
 import "./LoginForm.css";
 import type { LoginRequest } from "../helpers/types";
-import { useLogin } from "../hooks/useLogin";
+import { useLogin } from "../hooks/authHooks/useLogin";
 
 const { Title } = Typography;
 
@@ -12,14 +12,12 @@ const LoginForm = () => {
 
     const [form] = Form.useForm<LoginRequest>();
 
-    const { login, isLoading, errorMessage}  = useLogin();
+    const { login, isLoading, errorMessage} = useLogin();
 
     const onFinish = async (values: LoginRequest) => {
-      console.log("ofnFinish ", values);
       try {
         await login(values);
         setShowError(false);
-        console.log("haha " + values)
       }
       catch {
         //catch in hook useLogin
@@ -30,7 +28,7 @@ const LoginForm = () => {
 
   return (
     <div className="login-box">
-      {/* Login-box from AntDesign */}
+      {/* Login-box from AntDesign */}s
       <Form
         form = {form}
         className="login-form"

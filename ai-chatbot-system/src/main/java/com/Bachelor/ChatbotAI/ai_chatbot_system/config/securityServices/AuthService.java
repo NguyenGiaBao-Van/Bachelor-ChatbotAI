@@ -1,4 +1,4 @@
-package com.Bachelor.ChatbotAI.ai_chatbot_system.config.service;
+package com.Bachelor.ChatbotAI.ai_chatbot_system.config.securityServices;
 
 import com.Bachelor.ChatbotAI.ai_chatbot_system.config.loginDto.LoginRequest;
 import com.Bachelor.ChatbotAI.ai_chatbot_system.domain.entity.User;
@@ -32,5 +32,10 @@ public class AuthService {
         log.info("Login successful as '{}'.", user.getUsername());
 
         return user;
+    }
+
+    public User findByUsername(String username) {
+        return userRepository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found"));
     }
 }

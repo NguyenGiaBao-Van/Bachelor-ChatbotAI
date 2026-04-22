@@ -1,0 +1,40 @@
+.sider {
+    background: #ffffff;
+    border-right: 1px solid #f0f0f0;
+    height: 100%;
+    padding: 16px 12px;
+}
+
+.sider-title {
+    margin-bottom: 16px;
+}
+
+.title {
+    margin: 0;
+}
+
+.divider {
+    margin: 16px 0;
+}
+
+.sider-text {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 12px;
+    padding-left: 12px;
+    color: #666;
+}
+
+.chat-list {
+    height: 100%;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.chat-list-items {
+    cursor: pointer;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    align-items: center;
+}

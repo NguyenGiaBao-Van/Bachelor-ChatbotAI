@@ -1,4 +1,4 @@
-package com.Bachelor.ChatbotAI.ai_chatbot_system.config.service;
+package com.Bachelor.ChatbotAI.ai_chatbot_system.config.securityServices;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;

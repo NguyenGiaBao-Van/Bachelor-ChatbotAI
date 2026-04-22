@@ -1,0 +1,9 @@
+.layout-container {
+    height: 100% ;
+    overflow: hidden;
+}
+
+.layout-content {
+    height: 100%;
+    overflow: hidden;
+}
