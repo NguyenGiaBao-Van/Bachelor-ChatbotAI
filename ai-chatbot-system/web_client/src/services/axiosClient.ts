@@ -12,8 +12,12 @@ const axiosClient = axios.create({
 //configuration sends a token along with the new request.
 axiosClient.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
+  const requestURL = config.url ?? "";
 
-  if (token) {
+  const isLoginRequest = 
+    requestURL.includes(LOGIN_URL) || requestURL.includes("/auth/login");
+
+  if (token && !isLoginRequest) {
     config.headers.Authorization = `Bearer ${token}`;
   }
   return config;
@@ -26,9 +30,17 @@ axiosClient.interceptors.response.use(
     
     const requestURL = error.config?.url;
 
-    if (error.response?.status === 401) // token expires or invalid
+    const status = error.response?.status;
+
+    console.error("API error:", status, requestURL, error.response?.data);
+
+    if (status === 401) // token expires or invalid
     {
-      if (requestURL === LOGIN_URL) {
+
+      const isLoginRequest =
+        requestURL?.includes(LOGIN_URL) || requestURL?.includes("/auth/login");
+
+      if (isLoginRequest) {
         return Promise.reject(error);
       }
 

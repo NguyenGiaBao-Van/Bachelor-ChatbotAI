@@ -48,6 +48,13 @@ dependencies {
 	runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.5'
 	runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.5'
 
+	//Ollama
+	implementation 'dev.langchain4j:langchain4j-ollama-spring-boot4-starter:1.13.1-beta23'
+	implementation 'dev.langchain4j:langchain4j-spring-boot4-starter:1.13.1-beta23'
+
+	//Apache poi
+	implementation 'org.apache.poi:poi-ooxml:5.2.5'
+
 	//JUnit test
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }

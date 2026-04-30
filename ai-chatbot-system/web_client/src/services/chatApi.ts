@@ -31,8 +31,16 @@ const chatApi = {
         return response.data;
     },
 
+    renameConversation: async (
+        conversationId: string,
+        data: {title: string}
+    ): Promise<Conversation> => {
+        const response = await axiosClient.put(CONVERSATIONS_URL + `/${conversationId}`, data);
+        return response.data;
+    },
+
     deleteConversation: async (conversationId: string): Promise<void> => {
-        await axiosClient.post(CONVERSATIONS_URL + `/${conversationId}/delete`);
+        await axiosClient.delete(CONVERSATIONS_URL + `/${conversationId}/delete`);
     }
 }
 

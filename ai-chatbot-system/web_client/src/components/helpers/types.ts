@@ -52,11 +52,13 @@ export type Conversation = {
 export type SenderType = 'USER' | 'BOT' | 'SYSTEM';
 
 export type ChatMessage = {
-  id: number;
+  id: number | string;
   senderType: SenderType;
   content: string;
   messageOrder: number;
   createdAt: string;
+  isThinking: boolean;
+  isOptimistic?: boolean;
 };
 
 export type CreateConversationRequest = {
@@ -70,4 +72,23 @@ export type SendMessageRequest = {
 export type ChatResponse = {
   conversationId: string;
   answer: string;
+};
+
+//for Admin
+export type SalesDataset = {
+  id: string;
+  name: string;
+  originalFileName: string;
+  storedFileName: string;
+  filePath: string;
+  fileType: string;
+  description?: string;
+  ownerUsername: string;
+  uploadedAt: string;
+  updatedAt: string;
+}
+
+export type DatasetPreviewResponse = {
+  headers: string[];
+  rows: string[][];
 };

@@ -1,12 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useEffect, useState } from "react";
 import chatApi from "../../../services/chatApi";
+import type { ChatMessage, Conversation } from "../../helpers/types";
 
 const useChat = () => {
     
     const queryClient = useQueryClient();
 
     const [selectedConversationId, setSelectedConversationId] = useState<string | null>(null);
+
 
     const getAllConversations = useQuery({
         queryKey: ["conversations"],
@@ -21,8 +23,16 @@ const useChat = () => {
 
     const createConversation = useMutation({
         mutationFn: chatApi.createConversation,
-        onSuccess: (newConversation) => {
-            queryClient.invalidateQueries({queryKey: ["conversation"]});
+        onSuccess: async (newConversation) => {
+            queryClient.setQueryData<Conversation[]>(
+                ["conversations"], 
+                (oldData: Conversation[] | undefined) => {
+                    if(!oldData) return[newConversation];
+                    return [newConversation, ...oldData];
+                }
+            );
+
+            queryClient.setQueryData<ChatMessage[]>(["messages", newConversation.id], []);
             setSelectedConversationId(newConversation.id);
         },
     });
@@ -34,13 +44,74 @@ const useChat = () => {
         } : {
             conversationId : string;
             message: string;
-        }) => chatApi.sendMessage(conversationId, {message}),
-        onSuccess: (_,variables) => {
-            queryClient.invalidateQueries({
+        }) => chatApi.sendMessage(conversationId, { message }),
+        onMutate: async ({ conversationId, message}) => {
+            await queryClient.cancelQueries({ //avoid conflicts if there are other requests.
+                queryKey: ["messages", conversationId],
+            });
+            const previousMessages = 
+                queryClient.getQueryData<ChatMessage[]>(["messages", conversationId]) ?? [];
+
+            const optimisticUserMessage: ChatMessage = { //temporary user message
+                id: `temporary-user-${Date.now()}`, //temporary id
+                senderType: "USER",
+                content: message,
+                messageOrder: previousMessages.length + 1,
+                createdAt: new Date().toISOString(),
+                isThinking: false,
+                isOptimistic: true,
+            };
+
+            const thinkingBotMessage: ChatMessage = { //bot-thinking
+                id: `temporary-bot-${Date.now()}`, //temporary id
+                senderType: "BOT",
+                content: "",
+                messageOrder: previousMessages.length + 2,
+                createdAt: new Date().toISOString(),
+                isThinking: true as any,
+                isOptimistic: true,
+            };
+
+            //message appears without waiting for the backend
+            queryClient.setQueryData<ChatMessage[]>(
+                ["messages", conversationId],
+                [... previousMessages, optimisticUserMessage, thinkingBotMessage]
+            );
+            return { previousMessages };
+        },
+        onSuccess: (_,variables) => { 
+            queryClient.invalidateQueries({ //refetch and display the official message
                 queryKey:["messages", variables.conversationId],
             });
             queryClient.invalidateQueries({
                 queryKey:["conversations"],
+            });
+        },
+         onError: (_error, variables, context) => {
+            if (context?.previousMessages) {
+                queryClient.setQueryData<ChatMessage[]>(
+                    ["messages", variables.conversationId],
+                    context.previousMessages
+                );
+            }
+        },
+    });
+
+    const renameConversation = useMutation({
+        mutationFn: ({
+            conversationId,
+            title,
+        }: {
+            conversationId: string;
+            title: string;
+        }) => chatApi.renameConversation(conversationId, { title }),
+        onSuccess: (updatedConversation) => {
+            queryClient.setQueryData(['conversations'], (oldData: any) => {
+                if (!oldData) return [updatedConversation];
+
+                return oldData.map((item: any) =>
+                    item.id === updatedConversation.id ? updatedConversation : item
+                );
             });
         },
     });
@@ -78,15 +149,19 @@ return {
 
     setSelectedConversationId,
 
-    createConversation: (title = "New Chat") => createConversation.mutate({ title }),
-
+    createConversation: (title = "New Chat") => 
+        createConversation.mutate({ title }),
+    
     sendMessage: (message: string) => {
         if (!selectedConversationId) return;
         sendMessage.mutate({
-            conversationId: selectedConversationId,
-            message,
+        conversationId: selectedConversationId,
+        message,
         });
     },
+
+    renameConversation: (conversationId: string, newTitle: string) =>
+        renameConversation.mutate({ conversationId, title: newTitle}),
 
     deleteConversation: (conversationId: string) => 
         deleteConversation.mutate(conversationId)

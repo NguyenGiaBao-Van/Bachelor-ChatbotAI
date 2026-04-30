@@ -12,23 +12,27 @@ const LoginForm = () => {
 
     const [form] = Form.useForm<LoginRequest>();
 
-    const { login, isLoading, errorMessage} = useLogin();
+    const { login, isLoading, errorMessage } = useLogin();
 
     const onFinish = async (values: LoginRequest) => {
       try {
+        //delete old localStorage before login
+        localStorage.removeItem("token");
+        localStorage.removeItem("username");
+        localStorage.removeItem("role");
+
         await login(values);
         setShowError(false);
       }
       catch {
         //catch in hook useLogin
         setShowError(true);
-       
       }
     }
 
   return (
     <div className="login-box">
-      {/* Login-box from AntDesign */}s
+      {/* Login-box from AntDesign */}
       <Form
         form = {form}
         className="login-form"
@@ -45,7 +49,8 @@ const LoginForm = () => {
             name= "username"
             rules={[{ required: true, message: "Please input your username!" }]}
         >
-            <Input 
+            <Input
+                style={{ marginLeft: 5 }}
                 onChange={() => setShowError(false)}
                 placeholder="Username..."   
             />       
@@ -56,6 +61,7 @@ const LoginForm = () => {
             rules={[{ required: true, message: "Please input your password!" }]}
         >
             <Input.Password 
+               style={{ marginLeft: 5 }}
                onChange={() => setShowError(false)}
                placeholder="Password..."
             /> 

@@ -10,5 +10,10 @@ import java.util.UUID;
 
 public interface ConversationRepository extends JpaRepository<Conversation, UUID> {
     List<Conversation> findByUserAndIsDeletedFalseOrderByUpdatedAtDesc(User user);
+
     Optional<Conversation> findByIdAndIsDeletedFalse(UUID id);
+
+    boolean existsByUserAndTitleAndIsDeletedFalse(User user, String title);
+
+    boolean existsByUserAndTitleAndIsDeletedFalseAndIdNot (User user, String title, UUID id);
 }

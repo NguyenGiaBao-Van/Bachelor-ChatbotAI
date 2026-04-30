@@ -7,6 +7,8 @@ import {
   SendOutlined
 } from "@ant-design/icons";
 
+import type { InputRef } from 'antd'
+
 import "./ChatContent.css";
 import type { ChatMessage, Conversation } from '../helpers/types';
 
@@ -18,6 +20,8 @@ type Props = {
   onSendMessage: (message: string) => void;
   loading: boolean;
   sendingMessage: boolean;
+  inputValue: string;
+  onInputChange: (value: string) => void;
 };
 
 const ChatContent: React.FC<Props> = ({ 
@@ -26,9 +30,12 @@ const ChatContent: React.FC<Props> = ({
   onSendMessage,
   loading,
   sendingMessage,
+  inputValue,
+  onInputChange,
  }) => {
-  
-  const [input, setInput] = useState('');
+
+  //create ref for input
+  const messageInputRef = useRef<InputRef>(null);
 
   const [showScrollToBottom, setShowScrollToBottom] = useState(false);
 
@@ -63,11 +70,8 @@ const ChatContent: React.FC<Props> = ({
   };
 
   const handleSend = () => {
-    if (!input.trim() || !conversation || sendingMessage) return;
-
-    const messageToSend = input.trim();
-    setInput('');
-    onSendMessage(messageToSend);
+    if (!inputValue.trim() || !conversation || sendingMessage) return;
+    onSendMessage(inputValue.trim());
   };
 
   useEffect(() => {
@@ -83,6 +87,29 @@ const ChatContent: React.FC<Props> = ({
     shouldAutoScrollRef.current = true;
     setShowScrollToBottom(false);
   }, [conversation?.id]);
+
+  const focusMessageInput = () => {
+    setTimeout(() => {
+      messageInputRef.current?.focus();
+    }, 50)
+  }
+  // auto focus Input when the other chat was chosen
+  useEffect (() => {
+    if (conversation?.id && !loading && !sendingMessage) {
+      focusMessageInput();
+    }
+  }, [conversation?.id, loading, sendingMessage]);
+
+  //auto focus input after the reply of chatbot
+  useEffect (() => {
+    if (!messages.length) return;
+
+    const lastMessage = messages[messages.length - 1];
+
+    if (lastMessage.senderType === 'BOT') {
+      focusMessageInput();
+    }
+  }, [messages]);
 
   return (
     <div className="content-container">
@@ -121,7 +148,15 @@ const ChatContent: React.FC<Props> = ({
                         msg.senderType === 'USER' ? '#e6f4ff' : '#fff',
                       }}      
                 >
-                  <Text>{msg.content}</Text>
+                  {msg.senderType === "BOT" && msg.isThinking ? (
+                    <div className="thinking-dots">
+                      <span>.</span>
+                      <span>.</span>
+                      <span>.</span>
+                    </div>
+                  ) : (
+                    <Text>{msg.content}</Text>
+                  )}
                 </div>
               </List.Item> 
             )} 
@@ -146,12 +181,16 @@ const ChatContent: React.FC<Props> = ({
       </div>
       {/**Input */}
       <div className="content-input-box">
-        <Button icon={<PlusOutlined />} />
+        <Button 
+          icon={<PlusOutlined />} 
+          disabled={!conversation}  
+        />
         <Input
+          ref={messageInputRef}
           className="content-input"
           placeholder="Please ask me something... "
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
+          value={inputValue}
+          onChange={(e) => onInputChange(e.target.value)}
           onPressEnter={handleSend}
           disabled={!conversation || sendingMessage}
         />

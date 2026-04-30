@@ -5,6 +5,18 @@
     padding: 16px 12px;
 }
 
+.sider-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.sider-header {
+  padding: 16px;
+  flex-shrink: 0;
+}
+
 .sider-title {
     margin-bottom: 16px;
 }
@@ -17,16 +29,28 @@
     margin: 16px 0;
 }
 
+.sider-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px 16px 16px;
+  overflow: hidden;
+}
+
 .sider-text {
     display: block;
     font-weight: bold;
     margin-bottom: 12px;
     padding-left: 12px;
     color: #666;
+    flex-shrink: 0;
+
 }
 
 .chat-list {
-    height: 100%;
+    flex: 1;
+    min-height: 0;
     overflow-y: auto;
     padding-right: 4px;
 }
@@ -37,4 +61,24 @@
     border-radius: 10px;
     margin-bottom: 8px;
     align-items: center;
+}
+
+.chat-sider-item-content {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.chat-sider-more-button {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.chat-list-items:hover 
+.chat-sider-more-button {
+    opacity: 1;
+}
+.chat-list-items:hover {
+    background-color: aliceblue !important;
 }
