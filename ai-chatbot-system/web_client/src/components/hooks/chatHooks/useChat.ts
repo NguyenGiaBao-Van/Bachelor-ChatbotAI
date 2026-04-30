@@ -117,55 +117,83 @@ const useChat = () => {
     });
 
     const deleteConversation = useMutation({
-    mutationFn: chatApi.deleteConversation,
-    onSuccess: (_, deletedConversationId) => {
-      queryClient.invalidateQueries({ queryKey: ['conversations'] });
+        mutationFn: chatApi.deleteConversation,
+        onSuccess: (_, deletedConversationId) => {
+            queryClient.invalidateQueries({ queryKey: ['conversations'] });
 
-      if (selectedConversationId === deletedConversationId) {
-        setSelectedConversationId(null);
-      }
-    },
-  });
+            if (selectedConversationId === deletedConversationId) {
+                setSelectedConversationId(null);
+            }
+        },
+    });
 
-  useEffect(() => {
-    if(!selectedConversationId && getAllConversations.data?.length) {
-        setSelectedConversationId(getAllConversations.data[0].id);
-    }
-  }, [getAllConversations.data, selectedConversationId])
+    const selectedDatasetForConversation = useMutation({
+        mutationFn: ({
+            conversationId,
+            datasetId,
+        }: {
+            conversationId: string;
+            datasetId: string;
+        }) => chatApi.selectedDatasetForConversation(conversationId, datasetId),
+        onSuccess: () => {
+            queryClient.invalidateQueries({queryKey: ["conversations"] })
+        },
+    });
 
-   const selectedConversation =
-    getAllConversations.data?.find((item) => item.id === selectedConversationId) || null;
+    const clearDatasetForConversation = useMutation({
+        mutationFn: (conversationId: string) => 
+            chatApi.clearDatasetForConversation(conversationId),
+        onSuccess: () => {
+            queryClient.invalidateQueries({queryKey: ["conversations"] });
+        },
+    });
+
+    useEffect(() => {
+        if(!selectedConversationId && getAllConversations.data?.length) {
+            setSelectedConversationId(getAllConversations.data[0].id);
+        }
+    }, [getAllConversations.data, selectedConversationId])
+
+    const selectedConversation =
+        getAllConversations.data?.find((item) => item.id === selectedConversationId) || null;
 
 
-return {
-    conversations: getAllConversations.data ?? [],
-    messages: getMessages.data ?? [],
-    selectedConversationId,
-    selectedConversation,
+    return {
+        conversations: getAllConversations.data ?? [],
+        messages: getMessages.data ?? [],
+        selectedConversationId,
+        selectedConversation,
 
-    loadingConversations: getAllConversations.isLoading,
-    loadingMessages: getMessages.isLoading,
-    sendingMessage: sendMessage.isPending,
+        loadingConversations: getAllConversations.isLoading,
+        loadingMessages: getMessages.isLoading,
+        sendingMessage: sendMessage.isPending,
 
-    setSelectedConversationId,
+        setSelectedConversationId,
 
-    createConversation: (title = "New Chat") => 
-        createConversation.mutate({ title }),
-    
-    sendMessage: (message: string) => {
-        if (!selectedConversationId) return;
-        sendMessage.mutate({
-        conversationId: selectedConversationId,
-        message,
-        });
-    },
+        createConversation: (title = "New Chat") => 
+            createConversation.mutate({ title }),
+        
+        sendMessage: (message: string) => {
+            if (!selectedConversationId) return;
+            sendMessage.mutate({
+            conversationId: selectedConversationId,
+            message,
+            });
+        },
 
-    renameConversation: (conversationId: string, newTitle: string) =>
-        renameConversation.mutate({ conversationId, title: newTitle}),
+        renameConversation: (conversationId: string, newTitle: string) =>
+            renameConversation.mutate({ conversationId, title: newTitle}),
 
-    deleteConversation: (conversationId: string) => 
-        deleteConversation.mutate(conversationId)
-};
+        deleteConversation: (conversationId: string) => 
+            deleteConversation.mutate(conversationId),
+
+        selectedDatasetForConversation: (conversationId: string, datasetId: string) => 
+            selectedDatasetForConversation.mutateAsync({conversationId, datasetId}),
+
+        clearDatasetForConversation: (conversationId: string) =>
+            clearDatasetForConversation.mutateAsync(conversationId),
+        
+    };
 }
 
 export default useChat;

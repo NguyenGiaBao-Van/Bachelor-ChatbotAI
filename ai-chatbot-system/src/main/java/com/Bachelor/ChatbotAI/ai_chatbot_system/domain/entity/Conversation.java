@@ -40,6 +40,10 @@ public class Conversation {
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "selected_dataset_id")
+    private SalesDataset selectedDataset;
+
     @PrePersist
     protected void onCreate() {
         if (this.id == null) {

@@ -1,18 +1,13 @@
 package com.Bachelor.ChatbotAI.ai_chatbot_system.config.controllers;
 
 import com.Bachelor.ChatbotAI.ai_chatbot_system.config.securityServices.AuthService;
-import com.Bachelor.ChatbotAI.ai_chatbot_system.domain.dto.ChatResponse;
-import com.Bachelor.ChatbotAI.ai_chatbot_system.domain.dto.CreateConversationRequest;
-import com.Bachelor.ChatbotAI.ai_chatbot_system.domain.dto.RenameConversationRequest;
-import com.Bachelor.ChatbotAI.ai_chatbot_system.domain.dto.SendMessageRequest;
+import com.Bachelor.ChatbotAI.ai_chatbot_system.domain.dto.*;
 import com.Bachelor.ChatbotAI.ai_chatbot_system.domain.entity.Conversation;
 import com.Bachelor.ChatbotAI.ai_chatbot_system.domain.entity.User;
 import com.Bachelor.ChatbotAI.ai_chatbot_system.domain.services.ChatService;
 import com.Bachelor.ChatbotAI.ai_chatbot_system.repository.ConversationRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 import java.awt.*;
 import java.util.List;
@@ -67,4 +62,37 @@ public class ChatController {
         chatService.softDeleteConversation(conversationId);
     }
 
+    @PutMapping("/conversations/{conversationId}/select-dataset/{datasetId}")
+    public ConversationResponse selectedDatasetForConversation (
+            @PathVariable UUID conversationId,
+            @PathVariable UUID datasetId
+    ) {
+        User user = authService.findByUsername("admin");
+        Conversation conversation = chatService.selectedDatasetForConversation(user, conversationId, datasetId);
+        return mapToConversationResponse(conversation);
+    }
+
+    @DeleteMapping("/conversations/{conversationId}/clear-dataset")
+    public ConversationResponse clearDatasetForConversation(@PathVariable UUID conversationId) {
+        User user = authService.findByUsername("admin");
+        Conversation conversation = chatService.clearDatasetForConversation(user, conversationId);
+        return mapToConversationResponse(conversation);
+    }
+
+    private ConversationResponse mapToConversationResponse(Conversation conversation) {
+        return ConversationResponse.builder()
+                .id(conversation.getId())
+                .title(conversation.getTitle())
+                .selectedDatasetId(
+                        conversation.getSelectedDataset() != null
+                                ? conversation.getSelectedDataset().getId()
+                                : null
+                )
+                .selectedDatasetName(
+                        conversation.getSelectedDataset() != null
+                                ? conversation.getSelectedDataset().getName()
+                                : null
+                )
+                .build();
+    }
 }

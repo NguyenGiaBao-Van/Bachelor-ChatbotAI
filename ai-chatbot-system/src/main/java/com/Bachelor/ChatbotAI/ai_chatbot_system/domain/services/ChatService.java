@@ -3,10 +3,12 @@ package com.Bachelor.ChatbotAI.ai_chatbot_system.domain.services;
 import com.Bachelor.ChatbotAI.ai_chatbot_system.domain.dto.ChatResponse;
 import com.Bachelor.ChatbotAI.ai_chatbot_system.domain.entity.ChatMessage;
 import com.Bachelor.ChatbotAI.ai_chatbot_system.domain.entity.Conversation;
+import com.Bachelor.ChatbotAI.ai_chatbot_system.domain.entity.SalesDataset;
 import com.Bachelor.ChatbotAI.ai_chatbot_system.domain.entity.User;
 import com.Bachelor.ChatbotAI.ai_chatbot_system.domain.enums.SenderType;
 import com.Bachelor.ChatbotAI.ai_chatbot_system.repository.ChatMessageRepository;
 import com.Bachelor.ChatbotAI.ai_chatbot_system.repository.ConversationRepository;
+import com.Bachelor.ChatbotAI.ai_chatbot_system.repository.SalesDatasetRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -22,6 +24,7 @@ import java.util.UUID;
 public class ChatService {
     private final ConversationRepository conversationRepository;
     private final ChatMessageRepository chatMessageRepository;
+    private final SalesDatasetRepository salesDatasetRepository;
 
     private final LlmChatService llmChatService;
 
@@ -109,6 +112,48 @@ public class ChatService {
         log.info("Conversation '{}' has been deleted!", conversationId);
     }
 
+    @Transactional
+    public Conversation selectedDatasetForConversation(User user, UUID conversationId, UUID datasetId) {
+        Conversation conversation = conversationRepository.findByIdAndIsDeletedFalse(conversationId)
+                .orElseThrow(() -> new RuntimeException("Conversation not found!"));
+
+        if (!conversation.getUser().getId().equals(user.getId())) {
+            throw new RuntimeException("You are not allowed to access this conversation!");
+        }
+
+        SalesDataset salesDataset = salesDatasetRepository.findByIdAndIsDeletedFalse(datasetId)
+                .orElseThrow(() -> new RuntimeException("Sales dataset not found!"));
+
+        boolean isAdmin = "ADMIN".equalsIgnoreCase(user.getRole().name());
+        if (!isAdmin &&!salesDataset.getUser().getId().equals(user.getId())) {
+            throw new RuntimeException("You are not allowed to access this conversation!");
+        }
+
+        conversation.setSelectedDataset(salesDataset);
+        conversation.setUpdatedAt(LocalDateTime.now());
+
+        log.info("Conversation '{}' has been chosen!", conversationId);
+
+        return conversationRepository.save(conversation);
+    }
+
+    @Transactional
+    public Conversation clearDatasetForConversation(User user, UUID conversationId) {
+        Conversation conversation = conversationRepository.findByIdAndIsDeletedFalse(conversationId)
+                .orElseThrow(() -> new RuntimeException("Conversation not found!"));
+
+        if (!conversation.getUser().getId().equals(user.getId())) {
+            throw new RuntimeException("You are not allowed to access this conversation!");
+        }
+
+        conversation.setSelectedDataset(null);
+        conversation.setUpdatedAt(LocalDateTime.now());
+
+        log.info("Conversation '{}' has no connection with dataset!", conversationId);
+
+        return conversationRepository.save(conversation);
+    }
+
     private String generateUniqueConversationTitle(User user, String baseTitle, UUID ignoredConversationId) {
 
         boolean exists;
@@ -151,6 +196,7 @@ public class ChatService {
             counter++;
         }
     }
+
 
     //    private String fakeAiReply(String userMessage) {
 //        return "Bot has received your message: " + userMessage;

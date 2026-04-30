@@ -41,6 +41,25 @@ const chatApi = {
 
     deleteConversation: async (conversationId: string): Promise<void> => {
         await axiosClient.delete(CONVERSATIONS_URL + `/${conversationId}/delete`);
+    },
+
+    selectedDatasetForConversation: async(
+        conversationId: string,
+        datasetId: string,
+    ) => {
+        const response = await axiosClient.put(
+            CONVERSATIONS_URL + `/${conversationId}/select-dataset/${datasetId}`
+        );
+        return response.data;
+    },
+
+    clearDatasetForConversation: async(
+        conversationId: string,
+    ) => {
+        const response = await axiosClient.delete(
+            CONVERSATIONS_URL + `/${conversationId}/clear-dataset/`
+        );
+        return response.data;
     }
 }
 

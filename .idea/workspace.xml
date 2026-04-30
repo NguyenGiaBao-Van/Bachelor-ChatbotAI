@@ -5,42 +5,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7a8e8f31-f324-49a3-93a2-a63debc759b3" name="Changes" comment="Create Login form and login feature">
-      <change afterPath="$PROJECT_DIR$/ai-chatbot-system/src/main/java/com/Bachelor/ChatbotAI/ai_chatbot_system/config/controllers/SalesDatasetController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ai-chatbot-system/src/main/java/com/Bachelor/ChatbotAI/ai_chatbot_system/config/cors/CorsConfiguration.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ai-chatbot-system/src/main/java/com/Bachelor/ChatbotAI/ai_chatbot_system/config/security/JwtAuthenticationFilter.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ai-chatbot-system/src/main/java/com/Bachelor/ChatbotAI/ai_chatbot_system/domain/dto/DatasetPreviewResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ai-chatbot-system/src/main/java/com/Bachelor/ChatbotAI/ai_chatbot_system/domain/dto/RenameConversationRequest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ai-chatbot-system/src/main/java/com/Bachelor/ChatbotAI/ai_chatbot_system/domain/dto/SalesDatasetResponse.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ai-chatbot-system/src/main/java/com/Bachelor/ChatbotAI/ai_chatbot_system/domain/dto/UpdateSalesDatasetRequest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ai-chatbot-system/src/main/java/com/Bachelor/ChatbotAI/ai_chatbot_system/domain/entity/SalesDataset.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ai-chatbot-system/src/main/java/com/Bachelor/ChatbotAI/ai_chatbot_system/domain/interfaces/SalesAssistant.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ai-chatbot-system/src/main/java/com/Bachelor/ChatbotAI/ai_chatbot_system/domain/services/LlmChatService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ai-chatbot-system/src/main/java/com/Bachelor/ChatbotAI/ai_chatbot_system/domain/services/SalesDatasetService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ai-chatbot-system/src/main/java/com/Bachelor/ChatbotAI/ai_chatbot_system/repository/SalesDatasetRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-chatbot-system/src/main/java/com/Bachelor/ChatbotAI/ai_chatbot_system/domain/dto/ConversationResponse.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ai-chatbot-system/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/ai-chatbot-system/build.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ai-chatbot-system/src/main/java/com/Bachelor/ChatbotAI/ai_chatbot_system/config/controllers/AuthController.java" beforeDir="false" afterPath="$PROJECT_DIR$/ai-chatbot-system/src/main/java/com/Bachelor/ChatbotAI/ai_chatbot_system/config/controllers/AuthController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ai-chatbot-system/src/main/java/com/Bachelor/ChatbotAI/ai_chatbot_system/config/controllers/ChatController.java" beforeDir="false" afterPath="$PROJECT_DIR$/ai-chatbot-system/src/main/java/com/Bachelor/ChatbotAI/ai_chatbot_system/config/controllers/ChatController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ai-chatbot-system/src/main/java/com/Bachelor/ChatbotAI/ai_chatbot_system/config/security/SecurityConfiguration.java" beforeDir="false" afterPath="$PROJECT_DIR$/ai-chatbot-system/src/main/java/com/Bachelor/ChatbotAI/ai_chatbot_system/config/security/SecurityConfiguration.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ai-chatbot-system/src/main/java/com/Bachelor/ChatbotAI/ai_chatbot_system/domain/entity/Conversation.java" beforeDir="false" afterPath="$PROJECT_DIR$/ai-chatbot-system/src/main/java/com/Bachelor/ChatbotAI/ai_chatbot_system/domain/entity/Conversation.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ai-chatbot-system/src/main/java/com/Bachelor/ChatbotAI/ai_chatbot_system/domain/services/ChatService.java" beforeDir="false" afterPath="$PROJECT_DIR$/ai-chatbot-system/src/main/java/com/Bachelor/ChatbotAI/ai_chatbot_system/domain/services/ChatService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ai-chatbot-system/src/main/java/com/Bachelor/ChatbotAI/ai_chatbot_system/repository/ConversationRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/ai-chatbot-system/src/main/java/com/Bachelor/ChatbotAI/ai_chatbot_system/repository/ConversationRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ai-chatbot-system/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/ai-chatbot-system/src/main/resources/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/App.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/App.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/auth/AuthContext.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/auth/AuthContext.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/components/ChatPage/ChatPage.css" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/components/LoginForm/LoginForm.css" beforeDir="false" afterPath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/components/LoginForm/LoginForm.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/components/LoginForm/LoginForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/components/LoginForm/LoginForm.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/components/Navbar/Navbar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/components/Navbar/Navbar.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/components/chat/ChatContent.css" beforeDir="false" afterPath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/components/chat/ChatContent.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/components/chat/ChatContent.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/components/chat/ChatContent.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/components/chat/ChatSider.css" beforeDir="false" afterPath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/components/chat/ChatSider.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/components/chat/ChatSider.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/components/chat/ChatSider.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/components/helpers/endpoints.ts" beforeDir="false" afterPath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/components/helpers/endpoints.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/components/helpers/types.ts" beforeDir="false" afterPath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/components/helpers/types.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/components/hooks/chatHooks/useChat.ts" beforeDir="false" afterPath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/components/hooks/chatHooks/useChat.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/layouts/ChatLayout.css" beforeDir="false" afterPath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/layouts/ChatLayout.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/layouts/ChatLayout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/layouts/ChatLayout.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/services/axiosClient.ts" beforeDir="false" afterPath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/services/axiosClient.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/services/chatApi.ts" beforeDir="false" afterPath="$PROJECT_DIR$/ai-chatbot-system/web_client/src/services/chatApi.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -198,6 +172,7 @@
       <workItem from="1776550753280" duration="12524000" />
       <workItem from="1776869712962" duration="61679000" />
       <workItem from="1777477728897" duration="13072000" />
+      <workItem from="1777539264422" duration="7548000" />
     </task>
     <task id="LOCAL-00001" summary="First commit (build LoginForm and ChatPage)">
       <option name="closed" value="true" />

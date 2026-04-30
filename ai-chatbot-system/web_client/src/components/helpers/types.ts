@@ -47,6 +47,8 @@ export type Conversation = {
   isDeleted: boolean;
   createdAt: string;
   updatedAt: string;
+  selectedDatasetId: string | null;
+  selectedDatasetName: string | null;
 };
 
 export type SenderType = 'USER' | 'BOT' | 'SYSTEM';

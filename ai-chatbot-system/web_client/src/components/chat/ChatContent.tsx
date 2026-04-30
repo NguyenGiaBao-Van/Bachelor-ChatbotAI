@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 
-import { Button, Input, List, Spin, Typography } from 'antd'
+import { Button, Input, List, Spin, Tag, Typography } from 'antd'
 import {
   DownOutlined,
   PlusOutlined,
@@ -22,6 +22,7 @@ type Props = {
   sendingMessage: boolean;
   inputValue: string;
   onInputChange: (value: string) => void;
+  onOpenDatasetModal: () => void;
 };
 
 const ChatContent: React.FC<Props> = ({ 
@@ -32,6 +33,7 @@ const ChatContent: React.FC<Props> = ({
   sendingMessage,
   inputValue,
   onInputChange,
+  onOpenDatasetModal,
  }) => {
 
   //create ref for input
@@ -119,6 +121,12 @@ const ChatContent: React.FC<Props> = ({
         <Title level={4} className="content-title">
           {conversation?.title || 'Create new chat or choose an old chat'}
         </Title>
+
+        {conversation?.selectedDatasetName && (
+          <Tag color="blue" style={{ marginBottom: 12 }}>
+            Dataset: {conversation.selectedDatasetName}
+          </Tag>
+        )}
       </div>
 
     {/**Message */}
@@ -184,6 +192,7 @@ const ChatContent: React.FC<Props> = ({
         <Button 
           icon={<PlusOutlined />} 
           disabled={!conversation}  
+          onClick={onOpenDatasetModal}
         />
         <Input
           ref={messageInputRef}
