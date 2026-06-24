@@ -13,29 +13,33 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class AuthService {
 
-    private final UserRepository userRepository;
-    private final PasswordEncoder passwordEncoder;
+  private final UserRepository userRepository;
+  private final PasswordEncoder passwordEncoder;
 
-    //login feature
-    public User login(LoginRequest loginRequest) {
-        User user = userRepository.findByUsername(loginRequest.getUsername())
-                .orElseThrow(() -> new RuntimeException("Invalid username or password")); // security reasons
-        if (!user.is_active()) {
-            throw new RuntimeException("Account is not active.");
-        }
-        boolean matches = passwordEncoder.matches(loginRequest.getPassword(), user.getPassword());
+  // login feature
+  public User login(LoginRequest loginRequest) {
+    User user =
+        userRepository
+            .findByUsername(loginRequest.getUsername())
+            .orElseThrow(
+                () -> new RuntimeException("Invalid username or password")); // security reasons
+    if (!user.isActive()) {
+      throw new RuntimeException("Account is not active.");
+    }
+    boolean matches = passwordEncoder.matches(loginRequest.getPassword(), user.getPassword());
 
-        if (!matches) {
-            throw new RuntimeException("Invalid username or password."); // security reasons
-        }
-
-        log.info("Login successful as '{}'.", user.getUsername());
-
-        return user;
+    if (!matches) {
+      throw new RuntimeException("Invalid username or password."); // security reasons
     }
 
-    public User findByUsername(String username) {
-        return userRepository.findByUsername(username)
-                .orElseThrow(() -> new RuntimeException("User not found"));
-    }
+    log.info("Login successful as '{}'.", user.getUsername());
+
+    return user;
+  }
+
+  public User findByUsername(String username) {
+    return userRepository
+        .findByUsername(username)
+        .orElseThrow(() -> new RuntimeException("User not found"));
+  }
 }

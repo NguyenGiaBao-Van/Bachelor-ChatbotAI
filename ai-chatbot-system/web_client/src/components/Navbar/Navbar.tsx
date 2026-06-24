@@ -1,17 +1,12 @@
-import logo from "../../assets/img/chatbot_icon.jpg"
-import { Link, useLocation, useNavigate } from "react-router-dom"
-import "./Navbar.css"
-import { Button } from "antd"
-import {
-  UserOutlined,
-  LogoutOutlined,
-  MessageOutlined
-} from "@ant-design/icons";
-import { useLogout } from "../hooks/authHooks/useLogout";
+import logo from "../../assets/img/chatbot_icon.jpg";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import "./Navbar.css";
+import { Button } from "antd";
+import { UserOutlined, LogoutOutlined, MessageOutlined } from "@ant-design/icons";
+import { useLogout } from "../../hooks/authHooks/useLogout";
 import { useAuth } from "../../auth/AuthContext";
 
 const Navbar = () => {
-
   const { user } = useAuth();
 
   const { logout, isLoading } = useLogout();
@@ -28,17 +23,17 @@ const Navbar = () => {
 
   const handleToggleAdminChat = () => {
     navigate(isAdminPage ? "/chat" : "/admin");
-  }
+  };
 
   return (
     <div className="navbar">
       <div className="nav-logo">
         <Link to="/chat">
-            <img src={logo} alt="Logo of Chatbot" />
+          <img src={logo} alt="Logo of Chatbot" />
         </Link>
       </div>
       <div className="buttons">
-        {user?.role ==="ADMIN" && (
+        {user?.role === "ADMIN" && (
           <div className="admin">
             <Button
               type="primary"
@@ -48,7 +43,7 @@ const Navbar = () => {
             >
               {isAdminPage ? "Chat" : "Admin"}
             </Button>
-        </div>
+          </div>
         )}
         <div className="logout">
           <Button
@@ -61,9 +56,9 @@ const Navbar = () => {
             Log out
           </Button>
         </div>
-        </div>
       </div>
-  )
-}
+    </div>
+  );
+};
 
-export default Navbar
+export default Navbar;

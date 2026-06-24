@@ -6,13 +6,13 @@ import org.springframework.stereotype.Service;
 @Service
 public class LlmChatService {
 
-    private final SalesAssistant salesAssistant;
+  private final SalesAssistant salesAssistant;
 
-    public LlmChatService(SalesAssistant salesAssistant) {
-        this.salesAssistant = salesAssistant;
-    }
+  public LlmChatService(SalesAssistant salesAssistant) {
+    this.salesAssistant = salesAssistant;
+  }
 
-    public String ask (String userMessage) {
-        return salesAssistant.chat(userMessage);
-    }
+  public String ask(String userMessage) {
+    return salesAssistant.chat(userMessage);
+  }
 }

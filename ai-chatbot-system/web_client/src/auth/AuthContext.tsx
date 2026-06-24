@@ -1,10 +1,9 @@
 import { createContext, useContext, useMemo, useState } from "react";
-import type { AuthContextType, AuthUser, Props } from "../components/helpers/types";
+import type { AuthContextType, AuthUser, Props } from "../helpers/types";
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-export const AuthProvider = ({children}: Props) => {
-
+export const AuthProvider = ({ children }: Props) => {
   const [user, setUser] = useState<AuthUser | null>(() => {
     const token = localStorage.getItem("token");
     const username = localStorage.getItem("username");
@@ -22,14 +21,14 @@ export const AuthProvider = ({children}: Props) => {
 
   const loginSuccess = (authUser: AuthUser) => {
     setUser(authUser);
-  }
+  };
 
   const logoutSuccess = () => {
     localStorage.removeItem("username");
     localStorage.removeItem("role");
     localStorage.removeItem("token");
     setUser(null);
-  }
+  };
 
   const value = useMemo(
     () => ({
@@ -37,18 +36,18 @@ export const AuthProvider = ({children}: Props) => {
       isAuthenticated: !!user,
       loginSuccess,
       logoutSuccess,
-    }), [user]
+    }),
+    [user]
   );
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
-}
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+};
 
 export const useAuth = (): AuthContextType => {
   const context = useContext(AuthContext);
 
-  if(!context) {
+  if (!context) {
     throw new Error("useAuth must be used within an AuthProvider");
   }
   return context;
-
 };

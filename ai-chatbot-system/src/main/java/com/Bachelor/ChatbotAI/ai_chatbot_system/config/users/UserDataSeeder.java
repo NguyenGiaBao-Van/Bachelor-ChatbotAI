@@ -12,30 +12,32 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 @RequiredArgsConstructor
 public class UserDataSeeder implements CommandLineRunner {
 
-    private final UserRepository userRepository;
-    private final PasswordEncoder passwordEncoder;
+  private final UserRepository userRepository;
+  private final PasswordEncoder passwordEncoder;
 
-    @Override
-    public void run(String... args) {
+  @Override
+  public void run(String... args) {
 
-        if (!userRepository.existsByUsername("admin")) {
-            User admin = User.builder()
-                    .username("admin")
-                    .password(passwordEncoder.encode("admin123"))
-                    .role(Role.ADMIN)
-                    .is_active(true)
-                    .build();
-            userRepository.save(admin);
-        }
-
-        if (!userRepository.existsByUsername("test")) {
-            User test = User.builder()
-                    .username("test")
-                    .password(passwordEncoder.encode("test123"))
-                    .role(Role.USER)
-                    .is_active(true)
-                    .build();
-            userRepository.save(test);
-        }
+    if (!userRepository.existsByUsername("admin")) {
+      User admin =
+          User.builder()
+              .username("admin")
+              .password(passwordEncoder.encode("admin123"))
+              .role(Role.ADMIN)
+              .isActive(true)
+              .build();
+      userRepository.save(admin);
     }
+
+    if (!userRepository.existsByUsername("test")) {
+      User test =
+          User.builder()
+              .username("test")
+              .password(passwordEncoder.encode("test123"))
+              .role(Role.USER)
+              .isActive(true)
+              .build();
+      userRepository.save(test);
+    }
+  }
 }

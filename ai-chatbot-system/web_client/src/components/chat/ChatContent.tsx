@@ -1,16 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from "react";
 
-import { Button, Input, List, Spin, Tag, Typography } from 'antd'
-import {
-  DownOutlined,
-  PlusOutlined,
-  SendOutlined
-} from "@ant-design/icons";
+import { Button, Input, List, Spin, Tag, Typography } from "antd";
+import { DownOutlined, PlusOutlined, SendOutlined } from "@ant-design/icons";
 
-import type { InputRef } from 'antd'
+import type { InputRef } from "antd";
 
 import "./ChatContent.css";
-import type { ChatMessage, Conversation } from '../helpers/types';
+import type { ChatMessage, Conversation } from "../../helpers/types";
 
 const { Title, Text } = Typography;
 
@@ -23,9 +19,10 @@ type Props = {
   inputValue: string;
   onInputChange: (value: string) => void;
   onOpenDatasetModal: () => void;
+  onClearDataset: () => void;
 };
 
-const ChatContent: React.FC<Props> = ({ 
+const ChatContent: React.FC<Props> = ({
   conversation,
   messages,
   onSendMessage,
@@ -34,8 +31,8 @@ const ChatContent: React.FC<Props> = ({
   inputValue,
   onInputChange,
   onOpenDatasetModal,
- }) => {
-
+  onClearDataset,
+}) => {
   //create ref for input
   const messageInputRef = useRef<InputRef>(null);
 
@@ -47,10 +44,10 @@ const ChatContent: React.FC<Props> = ({
 
   const getDistanceFromBottom = () => {
     const container = messageBoxRef.current;
-    if(!container) return 0;
+    if (!container) return 0;
 
     return container.scrollHeight - (container.scrollTop + container.clientHeight);
-  }
+  };
 
   const checkIsNearBottom = () => {
     const distanceFromBottom = getDistanceFromBottom();
@@ -59,9 +56,9 @@ const ChatContent: React.FC<Props> = ({
 
     shouldAutoScrollRef.current = isNearBottom;
     setShowScrollToBottom(!isNearBottom);
-  }
+  };
 
-  const scrollToBottom = (behavior: ScrollBehavior = 'smooth') => {
+  const scrollToBottom = (behavior: ScrollBehavior = "smooth") => {
     const container = messageBoxRef.current;
     if (!container) return;
 
@@ -78,97 +75,103 @@ const ChatContent: React.FC<Props> = ({
 
   useEffect(() => {
     if (shouldAutoScrollRef.current) {
-      scrollToBottom('smooth');
+      scrollToBottom("smooth");
     } else {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setShowScrollToBottom(true);
     }
   }, [messages]);
 
   useEffect(() => {
-    scrollToBottom('auto');
+    scrollToBottom("auto");
     shouldAutoScrollRef.current = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setShowScrollToBottom(false);
   }, [conversation?.id]);
 
   const focusMessageInput = () => {
     setTimeout(() => {
       messageInputRef.current?.focus();
-    }, 50)
-  }
+    }, 50);
+  };
   // auto focus Input when the other chat was chosen
-  useEffect (() => {
+  useEffect(() => {
     if (conversation?.id && !loading && !sendingMessage) {
       focusMessageInput();
     }
   }, [conversation?.id, loading, sendingMessage]);
 
   //auto focus input after the reply of chatbot
-  useEffect (() => {
+  useEffect(() => {
     if (!messages.length) return;
 
     const lastMessage = messages[messages.length - 1];
 
-    if (lastMessage.senderType === 'BOT') {
+    if (lastMessage.senderType === "BOT") {
       focusMessageInput();
     }
   }, [messages]);
 
   return (
     <div className="content-container">
-
-    { /**Title */}
+      {/**Title */}
       <div className="content-title-box">
         <Title level={4} className="content-title">
-          {conversation?.title || 'Create new chat or choose an old chat'}
+          {conversation?.title || "Create new chat or choose an old chat"}
         </Title>
 
         {conversation?.selectedDatasetName && (
-          <Tag color="blue" style={{ marginBottom: 12 }}>
+          <Tag
+            color="blue"
+            closable
+            onClose={(e) => {
+              e.preventDefault();
+              onClearDataset();
+            }}
+            style={{ marginBottom: 12 }}
+          >
             Dataset: {conversation.selectedDatasetName}
           </Tag>
         )}
       </div>
 
-    {/**Message */}
+      {/**Message */}
       <div className="content-message-wrapper">
-        <div 
-          ref={messageBoxRef}
-          className="content-message-box"
-          onScroll={checkIsNearBottom}
-        >
-          {loading ? (
+        <div ref={messageBoxRef} className="content-message-box" onScroll={checkIsNearBottom}>
+          {!conversation ? (
+            <div className="empty-chat-state">Please create a new chat or choose an old chat</div>
+          ) : loading ? (
             <Spin />
           ) : (
             <List
-            dataSource={messages}
-            locale={{emptyText: conversation ? "No message yet" : "Please choose a chat"}}
-            renderItem={(msg) => (
-              <List.Item
-                className="content-message-list-item"
-                style ={{
-                  justifyContent:
-                    msg.senderType === 'USER' ? 'flex-end' : 'flex-start',
-                }}
-              > 
-                <div className="content-message-list-item-box"
-                      style={{
-                        background:
-                        msg.senderType === 'USER' ? '#e6f4ff' : '#fff',
-                      }}      
+              dataSource={messages}
+              locale={{ emptyText: conversation ? "No message yet" : "Please choose a chat" }}
+              renderItem={(msg) => (
+                <List.Item
+                  className="content-message-list-item"
+                  style={{
+                    justifyContent: msg.senderType === "USER" ? "flex-end" : "flex-start",
+                  }}
                 >
-                  {msg.senderType === "BOT" && msg.isThinking ? (
-                    <div className="thinking-dots">
-                      <span>.</span>
-                      <span>.</span>
-                      <span>.</span>
-                    </div>
-                  ) : (
-                    <Text>{msg.content}</Text>
-                  )}
-                </div>
-              </List.Item> 
-            )} 
-          />
+                  <div
+                    className="content-message-list-item-box"
+                    style={{
+                      background: msg.senderType === "USER" ? "#e6f4ff" : "#fff",
+                    }}
+                  >
+                    {msg.senderType === "BOT" && msg.isThinking ? (
+                      <div className="thinking-dots">
+                        <span>.</span>
+                        <span>.</span>
+                        <span>.</span>
+                      </div>
+                    ) : (
+                      <Text>{msg.content}</Text>
+                    )}
+                  </div>
+                </List.Item>
+              )}
+            />
           )}
         </div>
 
@@ -179,21 +182,16 @@ const ChatContent: React.FC<Props> = ({
             shape="circle"
             icon={<DownOutlined />}
             onClick={() => {
-              scrollToBottom('smooth');
+              scrollToBottom("smooth");
               shouldAutoScrollRef.current = true;
               setShowScrollToBottom(false);
             }}
           />
         )}
-
       </div>
       {/**Input */}
       <div className="content-input-box">
-        <Button 
-          icon={<PlusOutlined />} 
-          disabled={!conversation}  
-          onClick={onOpenDatasetModal}
-        />
+        <Button icon={<PlusOutlined />} disabled={!conversation} onClick={onOpenDatasetModal} />
         <Input
           ref={messageInputRef}
           className="content-input"
@@ -203,16 +201,16 @@ const ChatContent: React.FC<Props> = ({
           onPressEnter={handleSend}
           disabled={!conversation || sendingMessage}
         />
-        <Button 
+        <Button
           type="primary"
-          icon={<SendOutlined />} 
+          icon={<SendOutlined />}
           onClick={handleSend}
           loading={sendingMessage}
           disabled={!conversation}
         />
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default ChatContent
+export default ChatContent;

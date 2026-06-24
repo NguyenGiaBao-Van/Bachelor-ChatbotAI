@@ -16,28 +16,22 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class AuthController {
 
-    private final AuthService authService;
-    private final JWTService jwtService;
+  private final AuthService authService;
+  private final JWTService jwtService;
 
-    @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody LoginRequest loginRequest) {
+  @PostMapping("/login")
+  public ResponseEntity<?> login(@RequestBody LoginRequest loginRequest) {
 
-        try {
-            User user = authService.login(loginRequest);
+    try {
+      User user = authService.login(loginRequest);
 
-            String token = jwtService.generateToken(user.getUsername(), user.getRole().name());
+      String token = jwtService.generateToken(user.getUsername(), user.getRole().name());
 
-
-            return ResponseEntity.ok( new LoginResponse(
-                    "Login successful",
-                    user.getUsername(),
-                    user.getRole().name(),
-                    token
-            ));
-        } catch (RuntimeException runtimeException) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body(new ErrorResponse(false, runtimeException.getMessage()));
-        }
-
+      return ResponseEntity.ok(
+          new LoginResponse("Login successful", user.getUsername(), user.getRole().name(), token));
+    } catch (RuntimeException runtimeException) {
+      return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+          .body(new ErrorResponse(false, runtimeException.getMessage()));
     }
+  }
 }

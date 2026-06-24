@@ -1,8 +1,8 @@
 .sider {
-    background: #ffffff;
-    border-right: 1px solid #f0f0f0;
-    height: 100%;
-    padding: 16px 12px;
+  background: #ffffff;
+  border-right: 1px solid #f0f0f0;
+  height: 100%;
+  padding: 16px 12px;
 }
 
 .sider-container {
@@ -18,15 +18,15 @@
 }
 
 .sider-title {
-    margin-bottom: 16px;
+  margin-bottom: 16px;
 }
 
 .title {
-    margin: 0;
+  margin: 0;
 }
 
 .divider {
-    margin: 16px 0;
+  margin: 16px 0;
 }
 
 .sider-body {
@@ -39,46 +39,62 @@
 }
 
 .sider-text {
-    display: block;
-    font-weight: bold;
-    margin-bottom: 12px;
-    padding-left: 12px;
-    color: #666;
-    flex-shrink: 0;
-
+  display: block;
+  font-weight: bold;
+  margin-bottom: 12px;
+  padding-left: 12px;
+  color: #666;
+  flex-shrink: 0;
 }
 
 .chat-list {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    padding-right: 4px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
 }
 
 .chat-list-items {
-    cursor: pointer;
-    padding: 10px 12px;
-    border-radius: 10px;
-    margin-bottom: 8px;
-    align-items: center;
+  cursor: pointer;
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  align-items: center;
+}
+
+.find-chat-highlight-box {
+  max-width: 180px;
+  padding-left: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.chat-highlight {
+  background-color: #fff59d;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+.chat-title-ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .chat-sider-item-content {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .chat-sider-more-button {
-    opacity: 0;
-    transition: opacity 0.2s ease;
+  opacity: 0;
+  transition: opacity 0.2s ease;
 }
 
-.chat-list-items:hover 
-.chat-sider-more-button {
-    opacity: 1;
+.chat-list-items:hover .chat-sider-more-button {
+  opacity: 1;
 }
 .chat-list-items:hover {
-    background-color: aliceblue !important;
+  background-color: aliceblue !important;
 }
