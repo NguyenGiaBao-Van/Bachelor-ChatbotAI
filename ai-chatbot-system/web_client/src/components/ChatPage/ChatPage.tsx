@@ -1,11 +1,17 @@
-import "./ChatPage.css"
+import React from "react";
+import { Layout } from "antd";
+import ChatLayout from "../layouts/ChatLayout";
 
-const ChatPage = () => {
+const { Content } = Layout;
+
+const ChatPage: React.FC = () => {
   return (
-    <div>
-      
-    </div>
-  )
-}
+    <Layout style={{ height: "100%" }}>
+      <Content style={{ height: "100%", overflow: "hidden" }}>
+        <ChatLayout />
+      </Content>
+    </Layout>
+  );
+};
 
-export default ChatPage
+export default ChatPage;

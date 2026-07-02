@@ -1,0 +1,46 @@
+.layout-sider {
+  height: 100%;
+  overflow: hidden;
+}
+
+.layout-content {
+  height: 100%;
+  overflow: hidden;
+}
+
+.add-dataset-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dataset-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.dataset-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dataset-item-name {
+  font-weight: 600;
+}
+
+.dataset-item-meta {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.dataset-item-actions {
+  display: flex;
+  gap: 8px;
+}

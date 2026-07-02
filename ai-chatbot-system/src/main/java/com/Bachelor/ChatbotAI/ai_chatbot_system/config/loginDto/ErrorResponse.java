@@ -9,6 +9,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class ErrorResponse {
 
-    private boolean ok;
-    private String message;
+  private boolean ok;
+  private String message;
 }

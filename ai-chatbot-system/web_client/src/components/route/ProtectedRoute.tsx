@@ -1,18 +1,14 @@
 import { Navigate } from "react-router-dom";
+import type { Props } from "../../helpers/types";
+import { useAuth } from "../../auth/AuthContext";
 
+const ProtectedRoute = ({ children }: Props) => {
+  const { isAuthenticated } = useAuth();
 
-type Props = {
-  children: React.ReactNode;
-}
+  if (!isAuthenticated) {
+    return <Navigate to="/" replace />;
+  }
+  return <>{children}</>;
+};
 
-const ProtectedRoute = ({ children } : Props) => {
-
-    const token = localStorage.getItem("token");
-
-    if (!token) {
-        return <Navigate to="/" replace />
-    }
-  return <>{children}</>
-}
-
-export default ProtectedRoute
+export default ProtectedRoute;

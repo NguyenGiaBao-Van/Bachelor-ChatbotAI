@@ -1,0 +1,5 @@
+.create-user-button {
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: flex-end;
+}
