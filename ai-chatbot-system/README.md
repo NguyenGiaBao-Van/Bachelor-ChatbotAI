@@ -9,6 +9,21 @@ Here is my project of my Bachelorarbeit about the topic: "Development of an AI C
     This system was developed and tested in Ubuntu 24.04.4
     The System can also be run on Windows with following setup steps.
 
+## Architecture
+
+```text
+Frontend (React)
+        │
+        ▼
+Backend (Spring Boot + Spring AI)
+        │
+        ├── PostgreSQL
+        │
+        └── Ollama
+             ├── llama3.1
+             └── nomic-embed-text
+```
+
 ## Technologies:
 
    + Frontend: React 18, TypeScript, Vite, ReactQuery, Axios, Ant Design, React Router 
