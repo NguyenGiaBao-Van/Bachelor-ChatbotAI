@@ -1,7 +1,7 @@
 # Bachelor-ChatbotAI
 Here is my project of my Bachelorarbeit about the topic: "Development of an AI Chatbot with Long-Term Memory for Sales Data Analysis"
 
-Overview
+## Overview
 
     This project is a full-stack web application that implements an AI chatbot capable of analyzing sales data.
     The system integrates a local Large Language Model (LLM) and a long-term memory mechanism to improve response quality and personalization.
@@ -9,25 +9,25 @@ Overview
     This system was developed and tested in Ubuntu 24.04.4
     The System can also be run on Windows with following setup steps.
 
-Technologies:
+## Technologies:
 
-   + Frontend: React + TypeScript + Vite
-   + Backend: Spring Boot (Java)
+   + Frontend: React 18, TypeScript, Vite, ReactQuery, Axios, Ant Design, React Router 
+   + Backend: Spring Boot 3, Java 21, Spring Security, JWT, Spring AI, Gradle
    + Database: PostgresSQL run with Docker
    + AI Model: Ollama (Local LLM)
    + Authentication: JWT (Spring Security)
 
-Requirements:
+## Requirements:
 
    + Before running the project, make sure you have installed:
 
        - Docker Desktop to run Database
-       - PGAdmin 4 (required or something else) to connect to database
+       - PGAdmin 4 (optional, recommended for Database management)
        - Java 21
        - Node.js (v20+ recommended)
        - Ollama (https://ollama.com)
     
-How to Run the Project?
+## Running the Project
 
     1. Start the Database
        + Open Docker desktop
@@ -55,7 +55,7 @@ How to Run the Project?
        + Implementation with IntelliJ:
            - Open Project in IntelliJ, choose Open as Gradle Project, then choose JDK 21.
            - Find file: ai-chatbot-system\src\main\java\com.Bachelor.ChatbotAI.ai_chatbot_system\AiChatbotSystemApplication and run
-           - If fail: Click on tab AiChatbotSystemApplication next to the "Run" button and choose Edit Configurations, in Environment variable choose Browse for .env files and scripts, choose ".env" on the root of the project
+           - If the application cannot start because of missing environment variables: Click on tab AiChatbotSystemApplication next to the "Run" button and choose Edit Configurations, in Environment variable choose Browse for .env files and scripts, choose ".env" on the root of the project
            - Then Run file AiChatbotSystemApplication.java
 
        + Implementation with Eclipse:
@@ -90,7 +90,7 @@ How to Run the Project?
                      npm run dev
        + Open Link http://localhost:5173/ to test the application
     
-Default Accounts:
+## Default Accounts:
    + Admin:
 
 
@@ -102,12 +102,12 @@ Default Accounts:
         username: test,
         password: test123
     
-Features:
+## Features:
    + Chat with AI chatbot
    + Upload and analyze sales datasets (CSV/Excel) -> Sample dataset: Download here: https://excelx.com/practice-data/sales-retail/
    + Long-term memory for personalized responses
    + Role-based access control (Admin/User)
     
-Notes
+## Notes
    + The system uses a local LLM for data privacy.
    + This project is developed as part of a Bachelor thesis.
