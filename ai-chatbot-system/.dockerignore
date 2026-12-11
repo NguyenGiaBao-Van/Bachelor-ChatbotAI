@@ -4,3 +4,11 @@ build/
 .gradle/
 .git
 .gitlab/
+.idea
+bin
+out
+web_client
+.env
+.env.*
+uploads
+*.iml

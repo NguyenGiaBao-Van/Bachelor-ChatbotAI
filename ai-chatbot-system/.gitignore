@@ -38,3 +38,7 @@ out/
 
 ### File .env ###
 .env
+.env.*
+!.env.example
+!web_client/.env.development
+!web_client/.env.production

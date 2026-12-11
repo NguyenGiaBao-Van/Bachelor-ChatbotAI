@@ -5,7 +5,17 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7a8e8f31-f324-49a3-93a2-a63debc759b3" name="Changes" comment="Admin management">
+      <change afterPath="$PROJECT_DIR$/ai-chatbot-system/Dockerfile" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-chatbot-system/docker-compose.prod.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-chatbot-system/src/main/resources/application-dev.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ai-chatbot-system/src/main/resources/application-prod.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ai-chatbot-system/.dockerignore" beforeDir="false" afterPath="$PROJECT_DIR$/ai-chatbot-system/.dockerignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ai-chatbot-system/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/ai-chatbot-system/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ai-chatbot-system/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/ai-chatbot-system/build.gradle" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ai-chatbot-system/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/ai-chatbot-system/docker-compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ai-chatbot-system/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/ai-chatbot-system/src/main/resources/application.properties" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -72,7 +82,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="Login-feature" />
+        <entry key="$PROJECT_DIR$" value="main" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -83,12 +93,12 @@
     &quot;assignee&quot;: &quot;NguyenGiaBao-Van&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/NguyenGiaBao-Van/Bachelor-ChatbotAI.git&quot;,
-    &quot;accountId&quot;: &quot;5a6d8014-edf1-4887-b8cc-2931046fb30b&quot;
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/NguyenGiaBao-Van/Bachelor-ChatbotAI.git",
+    "accountId": "db165614-ca3b-4b0f-b768-9ed1fd2ad367"
   }
-}</component>
+}]]></component>
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
@@ -102,48 +112,51 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Gradle.Build ai-chatbot-system.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.ai-chatbot-system [bootRun].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.ai-chatbot-system [build].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.ai-chatbot-system [clean].executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
-    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
-    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
-    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;Spring Boot.AiChatbotSystemApplication.executor&quot;: &quot;Run&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;ChatPage&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/giabao/IdeaProjects/Bachelor-ChatbotAI&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
-    &quot;ts.external.directory.path&quot;: &quot;/home/giabao/IdeaProjects/Bachelor-ChatbotAI/ai-chatbot-system/web_client/node_modules/typescript/lib&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Gradle.Build ai-chatbot-system.executor": "Run",
+    "Gradle.ai-chatbot-system [bootRun].executor": "Run",
+    "Gradle.ai-chatbot-system [build].executor": "Run",
+    "Gradle.ai-chatbot-system [clean].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "Spring Boot.AiChatbotSystemApplication.executor": "Run",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "deployment",
+    "ignore.virus.scanning.warn.message": "true",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/giaba/intelliJ-workspace/Bachelor/ai-chatbot-system",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "to.speed.mode.migration.done": "true",
+    "ts.external.directory.path": "/home/giabao/IdeaProjects/Bachelor-ChatbotAI/ai-chatbot-system/web_client/node_modules/typescript/lib",
+    "vue.rearranger.settings.migration": "true"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;ChangesTree.GroupingKeys&quot;: [
-      &quot;directory&quot;,
-      &quot;module&quot;,
-      &quot;repository&quot;
+  "keyToStringList": {
+    "ChangesTree.GroupingKeys": [
+      "directory",
+      "module",
+      "repository"
     ]
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\giaba\intelliJ-workspace\Bachelor\ai-chatbot-system" />
+      <recent name="C:\Users\giaba\intelliJ-workspace\Bachelor\ai-chatbot-system\src\main\resources" />
       <recent name="$PROJECT_DIR$/ai-chatbot-system/src/main/java/com/Bachelor/ChatbotAI/ai_chatbot_system/config/encoder" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
@@ -157,6 +170,7 @@
           <map>
             <entry key="JWT_EXPIRATION" value="86400000" />
             <entry key="JWT_SECRET" value="my-very-super-long-random-secret-key-1234567890" />
+            <entry key="SPRING_PROFILES_ACTIVE" value="dev" />
           </map>
         </option>
         <option name="executionName" />
@@ -175,11 +189,8 @@
       </ExternalSystemSettings>
       <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
       <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
       <DebugAllEnabled>false</DebugAllEnabled>
       <RunAsTest>false</RunAsTest>
-      <GradleProfilingDisabled>false</GradleProfilingDisabled>
-      <GradleCoverageDisabled>false</GradleCoverageDisabled>
       <method v="2" />
     </configuration>
     <configuration name="ai-chatbot-system [build]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
@@ -200,11 +211,8 @@
       </ExternalSystemSettings>
       <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
       <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
       <DebugAllEnabled>false</DebugAllEnabled>
       <RunAsTest>false</RunAsTest>
-      <GradleProfilingDisabled>false</GradleProfilingDisabled>
-      <GradleCoverageDisabled>false</GradleCoverageDisabled>
       <method v="2" />
     </configuration>
     <configuration name="ai-chatbot-system [clean]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
@@ -225,11 +233,8 @@
       </ExternalSystemSettings>
       <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
       <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
       <DebugAllEnabled>false</DebugAllEnabled>
       <RunAsTest>false</RunAsTest>
-      <GradleProfilingDisabled>false</GradleProfilingDisabled>
-      <GradleCoverageDisabled>false</GradleCoverageDisabled>
       <method v="2" />
     </configuration>
     <configuration name="AiChatbotSystemApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
@@ -248,7 +253,6 @@
       <item itemvalue="Gradle.ai-chatbot-system [bootRun]" />
       <item itemvalue="Gradle.ai-chatbot-system [build]" />
       <item itemvalue="Gradle.ai-chatbot-system [clean]" />
-      <item itemvalue="Spring Boot.AiChatbotSystemApplication" />
     </list>
     <recent_temporary>
       <list>
@@ -257,14 +261,6 @@
         <item itemvalue="Gradle.ai-chatbot-system [clean]" />
       </list>
     </recent_temporary>
-  </component>
-  <component name="SharedIndexes">
-    <attachedChunks>
-      <set>
-        <option value="bundled-jdk-30f59d01ecdd-2fc7cc6b9a17-intellij.indexing.shared.core-IU-253.32098.37" />
-        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-IU-253.32098.37" />
-      </set>
-    </attachedChunks>
   </component>
   <component name="StructureViewState">
     <option name="selectedTab" value="Physical" />
