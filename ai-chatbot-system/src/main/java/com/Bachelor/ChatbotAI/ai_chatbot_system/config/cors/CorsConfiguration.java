@@ -15,7 +15,7 @@ public class CorsConfiguration {
     configuration.setAllowedOrigins(List.of(
             "http://localhost:5173",
             "http://localhost:3000",
-            "https://debian-docker.tail3cea20.ts.net"
+            "https://debian-docker.tailc3ea20.ts.net/"
     ));
     configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
     configuration.setAllowedHeaders(List.of("Content-Type", "Authorization", "X-Requested-With"));
